@@ -251,7 +251,7 @@ sudo ip link set office0 up
 new_workspace "$workspace"
 printf 'office-host=%s\n' "$address/$prefix" | student_file "$workspace/office.txt"
 # Fail the start when the request or the interface is missing.
-grep -q '^office-host=' "$workspace/office.txt"
+sudo grep -q '^office-host=' "$workspace/office.txt"
 ip -br link show office0 | grep -q UP
 command -v ipcalc >/dev/null
 ASTRONA_LAB_FILE
@@ -270,7 +270,7 @@ source "$lab_directory/bootstrap/helpers.sh"
 workspace=/home/student/plan-155-010-02-01
 # Read the office address and let ipcalc work out the subnet, as the learner
 # does; the split to two more network bits gives the fourth subnet.
-host="$(sed -n 's/^office-host=//p' "$workspace/office.txt")"
+host="$(sudo sed -n 's/^office-host=//p' "$workspace/office.txt")"
 prefix="${host#*/}"
 field() { ipcalc -b "$1" | awk -v key="$2:" '$1 == key {print $2}'; }
 network="$(field "$host" Network)"

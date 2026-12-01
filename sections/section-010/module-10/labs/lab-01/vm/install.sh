@@ -253,7 +253,7 @@ second=$(((first + 1 + RANDOM % 2) % 3))
 new_workspace "$workspace"
 sudo awk '{print $1}' /var/lib/astrona-lab/addresses.txt | student_file "$workspace/addresses.txt"
 # Fail the start when the list is not complete.
-[[ "$(wc -l < "$workspace/addresses.txt")" -eq 9 ]]
+[[ "$(sudo cat "$workspace/addresses.txt" | wc -l)" -eq 9 ]]
 command -v ipcalc >/dev/null
 ASTRONA_LAB_FILE
 write_file 0755 solution/apply.sh <<'ASTRONA_LAB_FILE'

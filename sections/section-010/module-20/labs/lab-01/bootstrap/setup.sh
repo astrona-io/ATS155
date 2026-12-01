@@ -30,6 +30,6 @@ sudo ip link set office0 up
 new_workspace "$workspace"
 printf 'office-host=%s\n' "$address/$prefix" | student_file "$workspace/office.txt"
 # Fail the start when the request or the interface is missing.
-grep -q '^office-host=' "$workspace/office.txt"
+sudo grep -q '^office-host=' "$workspace/office.txt"
 ip -br link show office0 | grep -q UP
 command -v ipcalc >/dev/null
