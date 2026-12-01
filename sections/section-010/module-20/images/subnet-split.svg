@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">One network split into four subnets</title>
+  <desc id="desc">The network 192.168.155.0/24 is split into four /26 subnets. They start at .0, .64, .128 and .192. Each has 62 hosts and its own broadcast address: .63, .127, .191 and .255.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .warn { fill: #fdf3e1; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <rect class="link" x="40" y="30" width="760" height="56" rx="8"/>
+  <text class="code strong" x="420" y="56" text-anchor="middle">192.168.155.0/24</text>
+  <text class="label" x="420" y="76" text-anchor="middle">256 addresses · 254 hosts</text>
+  <path class="line" d="M132 86 L132 120"/>
+  <rect class="ok" x="40" y="120" width="175" height="80" rx="8"/>
+  <text class="code strong" x="127" y="148" text-anchor="middle">.0/26</text>
+  <text class="code" x="127" y="170" text-anchor="middle">.1 – .62</text>
+  <text class="label" x="127" y="190" text-anchor="middle">broadcast .63</text>
+  <path class="line" d="M327 86 L327 120"/>
+  <rect class="ok" x="235" y="120" width="175" height="80" rx="8"/>
+  <text class="code strong" x="322" y="148" text-anchor="middle">.64/26</text>
+  <text class="code" x="322" y="170" text-anchor="middle">.65 – .126</text>
+  <text class="label" x="322" y="190" text-anchor="middle">broadcast .127</text>
+  <path class="line" d="M522 86 L522 120"/>
+  <rect class="ok" x="430" y="120" width="175" height="80" rx="8"/>
+  <text class="code strong" x="517" y="148" text-anchor="middle">.128/26</text>
+  <text class="code" x="517" y="170" text-anchor="middle">.129 – .190</text>
+  <text class="label" x="517" y="190" text-anchor="middle">broadcast .191</text>
+  <path class="line" d="M717 86 L717 120"/>
+  <rect class="ok" x="625" y="120" width="175" height="80" rx="8"/>
+  <text class="code strong" x="712" y="148" text-anchor="middle">.192/26</text>
+  <text class="code" x="712" y="170" text-anchor="middle">.193 – .254</text>
+  <text class="label" x="712" y="190" text-anchor="middle">broadcast .255</text>
+  <text class="label" x="420" y="230" text-anchor="middle">2 more network bits: 4 subnets of 64 addresses, 4 × 62 = 248 hosts</text>
+</svg>

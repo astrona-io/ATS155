@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" width="840" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">Routes and the default gateway</title>
+  <desc id="desc">A host with three routes. Packets to 10.0.2.0/24 leave through enp0s1 and packets to 192.168.155.0/24 leave through lab0, both directly. Every other packet matches only the default route and goes to the gateway 10.0.2.2, which forwards it to other networks.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .warn { fill: #fdf3e1; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <rect class="box" x="30" y="40" width="300" height="200" rx="10"/>
+  <text class="strong" x="180" y="66" text-anchor="middle">host 10.0.2.15</text>
+  <text class="label" x="50" y="96">routing table</text>
+  <rect class="ok" x="50" y="106" width="260" height="34" rx="6"/>
+  <text class="code" x="62" y="128">10.0.2.0/24 dev enp0s1</text>
+  <rect class="ok" x="50" y="146" width="260" height="34" rx="6"/>
+  <text class="code" x="62" y="168">192.168.155.0/24 dev lab0</text>
+  <rect class="warn" x="50" y="186" width="260" height="34" rx="6"/>
+  <text class="code" x="62" y="208">default via 10.0.2.2</text>
+  <path class="line" d="M310 123 L420 70"/>
+  <rect class="ok" x="420" y="40" width="170" height="56" rx="8"/>
+  <text x="505" y="64" text-anchor="middle">hosts on</text>
+  <text class="code" x="505" y="84" text-anchor="middle">10.0.2.0/24</text>
+  <path class="line" d="M310 163 L420 150"/>
+  <rect class="ok" x="420" y="122" width="170" height="56" rx="8"/>
+  <text x="505" y="146" text-anchor="middle">hosts on</text>
+  <text class="code" x="505" y="166" text-anchor="middle">192.168.155.0/24</text>
+  <path class="line" d="M310 203 L420 230"/>
+  <rect class="warn" x="420" y="204" width="170" height="56" rx="8"/>
+  <text class="strong" x="505" y="228" text-anchor="middle">gateway</text>
+  <text class="code" x="505" y="248" text-anchor="middle">10.0.2.2</text>
+  <path class="line" d="M590 232 L650 232"/>
+  <rect class="link" x="650" y="204" width="160" height="56" rx="8"/>
+  <text x="730" y="228" text-anchor="middle">other networks</text>
+  <text class="code" x="730" y="248" text-anchor="middle">192.0.2.10 …</text>
+  <text class="label" x="505" y="30" text-anchor="middle">direct, no gateway</text>
+  <text class="label" x="420" y="290" text-anchor="middle">the most specific matching route wins; default matches everything else</text>
+</svg>

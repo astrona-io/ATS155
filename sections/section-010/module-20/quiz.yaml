@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats155-010-02
+course_id: ATS155
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Subnets And CIDR
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats155-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Convert a prefix length to a netmask.
+  source_readings:
+  - sections/section-010/module-20/course-010-prefixes-and-netmasks.md
+  prompt: Which netmask matches the prefix length `/26`?
+  options:
+  - id: a
+    text: '`255.255.255.0`'
+    explanation: That is `/24`.
+  - id: b
+    text: '`255.255.255.240`'
+    explanation: That is `/28`.
+  - id: c
+    text: '`255.255.255.192`'
+    explanation: 'Correct. 26 ones: three octets of 255 and `11000000`, which is 192.'
+  - id: d
+    text: '`255.255.0.0`'
+    explanation: That is `/16`.
+  correct_option: c
+  explanation: 'A netmask has a 1 for every network bit: 26 ones then 6 zeros.'
+- id: ats155-010-02-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Decide whether two addresses share a subnet.
+  source_readings:
+  - sections/section-010/module-20/course-010-prefixes-and-netmasks.md
+  prompt: Are `192.168.155.70/26` and `192.168.155.130/26` on the same subnet?
+  options:
+  - id: a
+    text: No. The first is on `192.168.155.64/26` and the second on `192.168.155.128/26`.
+    explanation: Correct. With `/26`, the fourth octet is part of the network too.
+  - id: b
+    text: Yes, because the first three octets are the same.
+    explanation: That holds only for `/24` or shorter prefixes.
+  - id: c
+    text: Yes, because both use `/26`.
+    explanation: The same prefix length does not mean the same network part.
+  - id: d
+    text: It cannot be known without a router.
+    explanation: The address and prefix are enough to work it out.
+  correct_option: a
+  explanation: Compare the network parts; with `/26` they cover 26 bits.
+- id: ats155-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Identify the broadcast address.
+  source_readings:
+  - sections/section-010/module-20/course-020-network-broadcast-and-hosts.md
+  prompt: What is the broadcast address of `192.168.155.64/26`?
+  options:
+  - id: a
+    text: '`192.168.155.255`'
+    explanation: That is the broadcast address of the whole `/24`.
+  - id: b
+    text: '`192.168.155.64`'
+    explanation: That is the network address.
+  - id: c
+    text: '`192.168.155.126`'
+    explanation: That is the last usable host.
+  - id: d
+    text: '`192.168.155.127`'
+    explanation: 'Correct. All 6 host bits set to 1: 64 + 63 = 127.'
+  correct_option: d
+  explanation: The broadcast address has every host bit set to 1.
+- id: ats155-010-02-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find the network of a /20.
+  source_readings:
+  - sections/section-010/module-20/course-020-network-broadcast-and-hosts.md
+  prompt: Which network does `172.16.40.200/20` belong to?
+  options:
+  - id: a
+    text: '`172.16.40.0/20`'
+    explanation: A `/20` network starts at a multiple of 16 in the third octet.
+  - id: b
+    text: '`172.16.32.0/20`'
+    explanation: Correct. The top 4 bits of 40 are `0010`, which is 32.
+  - id: c
+    text: '`172.16.0.0/20`'
+    explanation: That network ends at `172.16.15.255`.
+  - id: d
+    text: '`172.16.40.192/20`'
+    explanation: With `/20`, the fourth octet is all host bits.
+  correct_option: b
+  explanation: With `/20`, the third octet keeps 4 network bits; 40 falls in the block 32 to 47.
+- id: ats155-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Count usable hosts.
+  source_readings:
+  - sections/section-010/module-20/course-020-network-broadcast-and-hosts.md
+  prompt: How many usable host addresses does a `/28` subnet have?
+  options:
+  - id: a
+    text: '16'
+    explanation: That is the number of addresses, including network and broadcast.
+  - id: b
+    text: '28'
+    explanation: The prefix length is not the number of hosts.
+  - id: c
+    text: '14'
+    explanation: Correct. 2⁴ = 16 addresses, minus the network and broadcast address.
+  - id: d
+    text: '30'
+    explanation: '`/28` leaves 4 host bits, not 5.'
+  correct_option: c
+  explanation: Usable hosts = 2^(32 − prefix) − 2.
+- id: ats155-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recognise a /31 point-to-point link.
+  source_readings:
+  - sections/section-010/module-20/course-020-network-broadcast-and-hosts.md
+  prompt: '`ipcalc -b 10.0.2.14/31` shows `HostMin: 10.0.2.14`, `HostMax: 10.0.2.15` and no `Broadcast:` line. Why?'
+  options:
+  - id: a
+    text: RFC 3021 lets both addresses of a `/31` be hosts on a link with two ends.
+    explanation: Correct. ipcalc marks it `PtP Link RFC 3021`.
+  - id: b
+    text: ipcalc failed to compute the broadcast address.
+    explanation: The output is complete; a `/31` has no broadcast address.
+  - id: c
+    text: A `/31` holds only one host.
+    explanation: That is a `/32`, shown as `Hostroute:`.
+  - id: d
+    text: The address is invalid.
+    explanation: An invalid address prints `INVALID ADDRESS`.
+  correct_option: a
+  explanation: A `/31` has two addresses, and both are hosts.
+- id: ats155-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose the prefix for a split.
+  source_readings:
+  - sections/section-010/module-20/course-030-splitting-a-network.md
+  prompt: You split `10.20.0.0/24` into eight equal subnets. Which prefix length do the new subnets have?
+  options:
+  - id: a
+    text: '`/25`'
+    explanation: One extra bit gives two subnets.
+  - id: b
+    text: '`/26`'
+    explanation: Two extra bits give four subnets.
+  - id: c
+    text: '`/32`'
+    explanation: That names one single address.
+  - id: d
+    text: '`/27`'
+    explanation: 'Correct. Eight subnets need 3 more bits: 24 + 3 = 27.'
+  correct_option: d
+  explanation: Each extra network bit doubles the number of subnets.
+- id: ats155-010-02-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Add an address with its prefix.
+  source_readings:
+  - sections/section-010/module-20/course-030-splitting-a-network.md
+  prompt: You run `sudo ip addr add 192.168.155.129 dev lab1` and `ip route` shows no route for `192.168.155.128/26`. What went wrong?
+  options:
+  - id: a
+    text: '`lab1` is switched off.'
+    explanation: The address was still added.
+  - id: b
+    text: The prefix is missing, so `ip` added `192.168.155.129/32`.
+    explanation: Correct. Delete it and add `192.168.155.129/26`.
+  - id: c
+    text: The command needs `ip route add` instead.
+    explanation: An address with its prefix makes the subnet route by itself.
+  - id: d
+    text: The address is the broadcast address.
+    explanation: '`.129` is the first host of `192.168.155.128/26`.'
+  correct_option: b
+  explanation: Without a prefix, `ip addr add` uses `/32` and adds no subnet route.

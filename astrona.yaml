@@ -1,0 +1,200 @@
+# Course manifest for ATS155 - Networking Fundamentals: IP Addressing (ATP029).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to RFCs (rfc-editor.org) and manual pages
+# (manpages.ubuntu.com).
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS155
+  title: 'Networking Fundamentals: IP Addressing'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for IP Addressing, the second domain
+    of Networking Fundamentals: IPv4 addresses and their ranges, subnets and CIDR with ipcalc,
+    the default gateway, and IPv6 addresses.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: IP Addressing
+  description: IPv4 addresses and their ranges, subnets and CIDR, the default gateway and IPv6
+    addresses.
+  status: alpha
+  content:
+  - type: reading
+    title: IP Addressing
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: IPv4 Addresses
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: The Parts Of An IPv4 Address
+    path: sections/section-010/module-10/course-010-the-parts-of-an-ipv4-address.md
+  - type: reading
+    title: Address Ranges
+    path: sections/section-010/module-10/course-020-address-ranges.md
+  - type: reading
+    title: Classify IPv4 Addresses — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Classify IPv4 Addresses
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: ip-addressing
+    task_kind: investigate
+    learning_goals:
+    - Classify IPv4 addresses as private, loopback, link-local, documentation, shared or multicast
+      by their range, with ipcalc as a helper.
+    tags:
+    - networking
+    - ipv4
+    - ipcalc
+    - address-ranges
+    resources:
+    - name: ipcalc(1)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man1/ipcalc.1.html
+    - name: 'RFC 1918: Address Allocation for Private Internets'
+      url: https://www.rfc-editor.org/rfc/rfc1918
+    - name: 'RFC 5737: IPv4 Address Blocks Reserved for Documentation'
+      url: https://www.rfc-editor.org/rfc/rfc5737
+    - name: 'RFC 6598: IANA-Reserved IPv4 Prefix for Shared Address Space'
+      url: https://www.rfc-editor.org/rfc/rfc6598
+    - name: 'RFC 3927: Dynamic Configuration of IPv4 Link-Local Addresses'
+      url: https://www.rfc-editor.org/rfc/rfc3927
+  - type: reading
+    title: Classify IPv4 Addresses — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: IPv4 Addresses'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Subnets And CIDR
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Prefixes And Netmasks
+    path: sections/section-010/module-20/course-010-prefixes-and-netmasks.md
+  - type: reading
+    title: Network, Broadcast And Hosts
+    path: sections/section-010/module-20/course-020-network-broadcast-and-hosts.md
+  - type: reading
+    title: Splitting A Network
+    path: sections/section-010/module-20/course-030-splitting-a-network.md
+  - type: reading
+    title: Plan An Office Subnet — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Plan An Office Subnet
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: subnetting
+    task_kind: build
+    learning_goals:
+    - Work out the network, broadcast address, host range and a split of a subnet with ipcalc,
+      and give an interface an address with ip addr.
+    tags:
+    - networking
+    - subnetting
+    - cidr
+    - ipcalc
+    - ip-addr
+    resources:
+    - name: ipcalc(1)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man1/ipcalc.1.html
+    - name: ip-address(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/ip-address.8.html
+    - name: 'RFC 4632: Classless Inter-domain Routing (CIDR)'
+      url: https://www.rfc-editor.org/rfc/rfc4632
+    - name: 'RFC 3021: Using 31-Bit Prefixes on IPv4 Point-to-Point Links'
+      url: https://www.rfc-editor.org/rfc/rfc3021
+  - type: reading
+    title: Plan An Office Subnet — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Subnets And CIDR'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Gateways And IPv6
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: The Default Gateway
+    path: sections/section-010/module-30/course-010-the-default-gateway.md
+  - type: reading
+    title: IPv6 Addresses
+    path: sections/section-010/module-30/course-020-ipv6-addresses.md
+  - type: reading
+    title: Repair A Host's Network Settings — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Repair A Host's Network Settings
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: routing
+    task_kind: troubleshoot
+    learning_goals:
+    - Repair a missing default route with ip route, bring back the IPv6 loopback address with
+      sysctl, and report the link-local IPv6 address of an interface.
+    tags:
+    - networking
+    - default-gateway
+    - ip-route
+    - ipv6
+    resources:
+    - name: ip-route(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/ip-route.8.html
+    - name: ip-address(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/ip-address.8.html
+    - name: ping(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/ping.8.html
+    - name: 'RFC 4291: IP Version 6 Addressing Architecture'
+      url: https://www.rfc-editor.org/rfc/rfc4291
+    - name: 'RFC 5952: A Recommendation for IPv6 Address Text Representation'
+      url: https://www.rfc-editor.org/rfc/rfc5952
+  - type: reading
+    title: Repair A Host's Network Settings — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Gateways And IPv6'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 20
+    pass_score: 70

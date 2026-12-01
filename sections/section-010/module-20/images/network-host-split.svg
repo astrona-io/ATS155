@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" width="840" height="240" role="img" aria-labelledby="title desc">
+  <title id="title">Network part and host part of an address</title>
+  <desc id="desc">The 32 bits of 192.168.155.70 with the prefix /26. The first 26 bits are the network part and the last 6 bits are the host part. Below them, the netmask 255.255.255.192 has a 1 for each network bit and a 0 for each host bit.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .warn { fill: #fdf3e1; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <text class="code strong" x="420" y="34" text-anchor="middle" font-size="20">192.168.155.70/26</text>
+  <rect class="link" x="40.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="50.2" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="40.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="50.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="63.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="73.8" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="63.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="73.8" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="87.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="97.2" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="87.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="97.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="110.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="120.8" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="110.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="120.8" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="134.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="144.2" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="134.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="144.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="157.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="167.8" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="157.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="167.8" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="181.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="191.2" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="181.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="191.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="204.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="214.8" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="204.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="214.8" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="234.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="244.2" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="234.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="244.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="257.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="267.8" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="257.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="267.8" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="281.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="291.2" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="281.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="291.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="304.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="314.8" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="304.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="314.8" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="328.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="338.2" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="328.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="338.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="351.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="361.8" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="351.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="361.8" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="375.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="385.2" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="375.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="385.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="398.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="408.8" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="398.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="408.8" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="428.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="438.2" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="428.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="438.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="451.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="461.8" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="451.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="461.8" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="475.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="485.2" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="475.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="485.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="498.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="508.8" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="498.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="508.8" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="522.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="532.2" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="522.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="532.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="545.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="555.8" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="545.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="555.8" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="569.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="579.2" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="569.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="579.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="592.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="602.8" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="592.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="602.8" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="622.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="632.2" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="622.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="632.2" y="172" text-anchor="middle">1</text>
+  <rect class="link" x="645.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="655.8" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="645.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="655.8" y="172" text-anchor="middle">1</text>
+  <rect class="warn" x="669.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="679.2" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="669.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="679.2" y="172" text-anchor="middle">0</text>
+  <rect class="warn" x="692.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="702.8" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="692.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="702.8" y="172" text-anchor="middle">0</text>
+  <rect class="warn" x="716.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="726.2" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="716.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="726.2" y="172" text-anchor="middle">0</text>
+  <rect class="warn" x="739.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="749.8" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="739.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="749.8" y="172" text-anchor="middle">0</text>
+  <rect class="warn" x="763.0" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="773.2" y="82" text-anchor="middle">1</text>
+  <rect class="box" x="763.0" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="773.2" y="172" text-anchor="middle">0</text>
+  <rect class="warn" x="786.5" y="60" width="20.5" height="34" rx="4"/>
+  <text class="code" x="796.8" y="82" text-anchor="middle">0</text>
+  <rect class="box" x="786.5" y="150" width="20.5" height="34" rx="4"/>
+  <text class="code" x="796.8" y="172" text-anchor="middle">0</text>
+  <path class="line" d="M667.5 52 L667.5 192"/>
+  <text class="label" x="353.8" y="118" text-anchor="middle">network part · 26 bits</text>
+  <text class="label" x="738.8" y="118" text-anchor="middle">host part · 6 bits</text>
+  <text class="label" x="40" y="140">netmask 255.255.255.192</text>
+  <text class="label" x="420" y="220" text-anchor="middle">every network bit is 1 in the netmask; every host bit is 0</text>
+</svg>

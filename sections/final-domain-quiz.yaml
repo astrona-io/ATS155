@@ -1,0 +1,453 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats155-final
+course_id: ATS155
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats155-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe the size of an octet.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-parts-of-an-ipv4-address.md
+  prompt: What is the largest value an octet of an IPv4 address can hold?
+  options:
+  - id: a
+    text: '128'
+    explanation: That is the value of the highest bit alone.
+  - id: b
+    text: '256'
+    explanation: An octet has 256 possible values, from 0 to 255.
+  - id: c
+    text: '255'
+    explanation: Correct. Eight bits that are all 1 add up to 255.
+  - id: d
+    text: '999'
+    explanation: Each octet is limited to 8 bits.
+  correct_option: c
+  explanation: 'An octet is 8 bits: 0 to 255.'
+- id: ats155-final-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Convert binary to decimal.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-parts-of-an-ipv4-address.md
+  prompt: Which decimal value is the octet `11000000`?
+  options:
+  - id: a
+    text: '192'
+    explanation: Correct. 128 + 64 = 192.
+  - id: b
+    text: '168'
+    explanation: That is `10101000`.
+  - id: c
+    text: '255'
+    explanation: That is `11111111`.
+  - id: d
+    text: '12'
+    explanation: The bits on the left are worth 128 and 64, not 8 and 4.
+  correct_option: a
+  explanation: 'Add the bit values of each 1: 128, 64, 32, 16, 8, 4, 2, 1.'
+- id: ats155-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain address classes.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-parts-of-an-ipv4-address.md
+  prompt: Which statement about the address classes A, B and C is true today?
+  options:
+  - id: a
+    text: The class decides the size of every network.
+    explanation: CIDR replaced the fixed class sizes.
+  - id: b
+    text: They are history; the prefix length decides the size of a network.
+    explanation: Correct. ipcalc still prints the class, but it no longer decides the network size.
+  - id: c
+    text: Class C addresses are always private.
+    explanation: Private ranges come from RFC 1918, not from classes.
+  - id: d
+    text: A host can only use class A addresses.
+    explanation: Hosts use addresses from every range.
+  correct_option: b
+  explanation: Classes are history; CIDR prefixes decide the size of a network.
+- id: ats155-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise private ranges.
+  source_readings:
+  - sections/section-010/module-10/course-020-address-ranges.md
+  prompt: Which of these addresses is not private?
+  options:
+  - id: a
+    text: '`10.200.1.1`'
+    explanation: It is in `10.0.0.0/8`.
+  - id: b
+    text: '`192.168.0.5`'
+    explanation: It is in `192.168.0.0/16`.
+  - id: c
+    text: '`172.31.255.1`'
+    explanation: It is in `172.16.0.0/12`, which ends at `172.31.255.255`.
+  - id: d
+    text: '`172.33.0.1`'
+    explanation: Correct. `172.33` is outside `172.16` to `172.31`.
+  correct_option: d
+  explanation: 'RFC 1918: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`.'
+- id: ats155-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise documentation ranges.
+  source_readings:
+  - sections/section-010/module-10/course-020-address-ranges.md
+  prompt: Which address comes from a range that RFC 5737 keeps for documentation?
+  options:
+  - id: a
+    text: '`198.51.100.7`'
+    explanation: Correct. `198.51.100.0/24` is a documentation range.
+  - id: b
+    text: '`100.64.0.7`'
+    explanation: That is the shared range.
+  - id: c
+    text: '`169.254.0.7`'
+    explanation: That is link-local.
+  - id: d
+    text: '`172.32.0.7`'
+    explanation: That is a public address; the private range ends at `172.31.255.255`.
+  correct_option: a
+  explanation: 'Documentation: `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`.'
+- id: ats155-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Classify shared and multicast addresses.
+  source_readings:
+  - sections/section-010/module-10/course-020-address-ranges.md
+  prompt: What kinds of address are `100.100.1.1` and `239.1.2.3`?
+  options:
+  - id: a
+    text: Both private.
+    explanation: Neither is in an RFC 1918 range.
+  - id: b
+    text: Shared and multicast.
+    explanation: Correct. `100.64.0.0/10` is shared, `224.0.0.0/4` is multicast.
+  - id: c
+    text: Public and loopback.
+    explanation: Loopback starts with `127`.
+  - id: d
+    text: Link-local and documentation.
+    explanation: Link-local starts with `169.254`.
+  correct_option: b
+  explanation: 'Shared: `100.64` to `100.127`. Multicast: `224` to `239`.'
+- id: ats155-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Convert a netmask to a prefix.
+  source_readings:
+  - sections/section-010/module-20/course-010-prefixes-and-netmasks.md
+  prompt: Which prefix length matches the netmask `255.255.255.240`?
+  options:
+  - id: a
+    text: '`/24`'
+    explanation: That is `255.255.255.0`.
+  - id: b
+    text: '`/30`'
+    explanation: That is `255.255.255.252`.
+  - id: c
+    text: '`/26`'
+    explanation: That is `255.255.255.192`.
+  - id: d
+    text: '`/28`'
+    explanation: 'Correct. `240` is `11110000`: 24 + 4 = 28 ones.'
+  correct_option: d
+  explanation: Count the 1 bits of the netmask.
+- id: ats155-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Spot an invalid netmask.
+  source_readings:
+  - sections/section-010/module-20/course-010-prefixes-and-netmasks.md
+  prompt: Which of these is not a valid netmask?
+  options:
+  - id: a
+    text: '`255.255.255.100`'
+    explanation: Correct. `100` is `01100100`; a netmask must be ones followed by zeros.
+  - id: b
+    text: '`255.255.254.0`'
+    explanation: 'Valid: `/23`.'
+  - id: c
+    text: '`255.255.255.248`'
+    explanation: 'Valid: `/29`.'
+  - id: d
+    text: '`255.0.0.0`'
+    explanation: 'Valid: `/8`.'
+  correct_option: a
+  explanation: A netmask octet is one of 0, 128, 192, 224, 240, 248, 252, 254, 255.
+- id: ats155-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find the network address.
+  source_readings:
+  - sections/section-010/module-20/course-020-network-broadcast-and-hosts.md
+  prompt: What is the network address of `10.20.30.40/28`?
+  options:
+  - id: a
+    text: '`10.20.30.0`'
+    explanation: With `/28`, the network starts at a multiple of 16 in the fourth octet.
+  - id: b
+    text: '`10.20.30.47`'
+    explanation: That is the broadcast address.
+  - id: c
+    text: '`10.20.30.32`'
+    explanation: Correct. 40 falls in the block 32 to 47.
+  - id: d
+    text: '`10.20.30.40`'
+    explanation: That is the host address itself.
+  correct_option: c
+  explanation: Set every host bit to 0 to get the network address.
+- id: ats155-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Count usable hosts.
+  source_readings:
+  - sections/section-010/module-20/course-020-network-broadcast-and-hosts.md
+  prompt: How many usable hosts does a `/24` subnet have?
+  options:
+  - id: a
+    text: '254'
+    explanation: Correct. 256 addresses minus the network and broadcast address.
+  - id: b
+    text: '256'
+    explanation: That counts the network and broadcast address too.
+  - id: c
+    text: '24'
+    explanation: The prefix length is not a host count.
+  - id: d
+    text: '255'
+    explanation: Two addresses are not usable, not one.
+  correct_option: a
+  explanation: Usable hosts = 2^(32 − prefix) − 2.
+- id: ats155-final-q11
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a /32 in ipcalc.
+  source_readings:
+  - sections/section-010/module-20/course-020-network-broadcast-and-hosts.md
+  prompt: '`ipcalc -b 10.0.2.15/32` prints `Hostroute: 10.0.2.15` and `Hosts/Net: 1`. What does a `/32` describe?'
+  options:
+  - id: a
+    text: A point-to-point link with two hosts.
+    explanation: That is a `/31`.
+  - id: b
+    text: A network of 32 hosts.
+    explanation: The prefix length is not a host count.
+  - id: c
+    text: An invalid prefix.
+    explanation: ipcalc would print an error.
+  - id: d
+    text: Exactly one address, used as a host route.
+    explanation: Correct. All 32 bits are network bits.
+  correct_option: d
+  explanation: A `/32` names one single host.
+- id: ats155-final-q12
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Pick a host address.
+  source_readings:
+  - sections/section-010/module-20/course-020-network-broadcast-and-hosts.md
+  prompt: Which address can a host use on the subnet `192.168.155.64/26`?
+  options:
+  - id: a
+    text: '`192.168.155.64`'
+    explanation: That is the network address.
+  - id: b
+    text: '`192.168.155.100`'
+    explanation: Correct. It is between `.65` and `.126`.
+  - id: c
+    text: '`192.168.155.127`'
+    explanation: That is the broadcast address.
+  - id: d
+    text: '`192.168.155.130`'
+    explanation: That is on `192.168.155.128/26`.
+  correct_option: b
+  explanation: Hosts use the addresses between the network and the broadcast address.
+- id: ats155-final-q13
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Count subnets after a split.
+  source_readings:
+  - sections/section-010/module-20/course-030-splitting-a-network.md
+  prompt: You split `192.168.155.0/24` into subnets with the prefix `/26`. How many subnets do you get, and how many usable hosts in total?
+  options:
+  - id: a
+    text: 2 subnets, 254 hosts.
+    explanation: That is a split to `/25`, and it loses addresses too.
+  - id: b
+    text: 4 subnets, 256 hosts.
+    explanation: Each subnet loses its network and broadcast address.
+  - id: c
+    text: 4 subnets, 248 hosts.
+    explanation: Correct. 4 × 62 = 248, as ipcalc prints.
+  - id: d
+    text: 8 subnets, 240 hosts.
+    explanation: That is a split to `/27`.
+  correct_option: c
+  explanation: Two extra bits give four subnets; each loses two addresses.
+- id: ats155-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the route added with an address.
+  source_readings:
+  - sections/section-010/module-20/course-030-splitting-a-network.md
+  prompt: After `sudo ip addr add 192.168.155.129/26 dev lab1`, which new line appears in `ip route`?
+  options:
+  - id: a
+    text: '`default via 192.168.155.129 dev lab1`'
+    explanation: Adding an address never adds a default route.
+  - id: b
+    text: '`192.168.155.0/24 dev lab1 proto kernel scope link src 192.168.155.129`'
+    explanation: The route uses the prefix you gave, `/26`.
+  - id: c
+    text: No new line; routes are added by hand only.
+    explanation: The kernel adds a subnet route for every address with a prefix.
+  - id: d
+    text: '`192.168.155.128/26 dev lab1 proto kernel scope link src 192.168.155.129`'
+    explanation: Correct. The kernel adds a route for the subnet of the address.
+  correct_option: d
+  explanation: The kernel adds a `proto kernel` route for the subnet of each address.
+- id: ats155-final-q15
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Undo an address change.
+  source_readings:
+  - sections/section-010/module-20/course-030-splitting-a-network.md
+  prompt: Which command removes the address that `sudo ip addr add 192.168.155.129/26 dev lab1` added?
+  options:
+  - id: a
+    text: '`sudo ip addr del 192.168.155.129/26 dev lab1`'
+    explanation: Correct. Delete with the same address and prefix.
+  - id: b
+    text: '`sudo ip link del lab1`'
+    explanation: That deletes the whole interface.
+  - id: c
+    text: '`sudo ip route del default`'
+    explanation: That removes the default route.
+  - id: d
+    text: '`ip addr flush`'
+    explanation: It names no interface and has no `sudo`.
+  correct_option: a
+  explanation: Delete an address with the same value and prefix you added it with.
+- id: ats155-final-q16
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the default route.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-default-gateway.md
+  prompt: What does the word `default` mean in `ip route` output?
+  options:
+  - id: a
+    text: The route the host used first after a reboot.
+    explanation: The order of routes does not matter.
+  - id: b
+    text: The route for the loopback interface.
+    explanation: Loopback routes are in another table.
+  - id: c
+    text: Every address that no other route matches; the same as `0.0.0.0/0`.
+    explanation: Correct. It has the shortest prefix, so every other route wins over it.
+  - id: d
+    text: The route with the lowest metric.
+    explanation: The metric is a separate value.
+  correct_option: c
+  explanation: '`default` is `0.0.0.0/0`, the route of last resort.'
+- id: ats155-final-q17
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Pick the route for an address.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-default-gateway.md
+  prompt: Which command shows the route the kernel picks for the address `192.0.2.10`?
+  options:
+  - id: a
+    text: '`ip route show 192.0.2.10`'
+    explanation: That lists routes whose destination is exactly this address.
+  - id: b
+    text: '`ip route get 192.0.2.10`'
+    explanation: Correct. It prints the gateway, the interface and the sender address.
+  - id: c
+    text: '`ping -c 1 192.0.2.10`'
+    explanation: ping tests reachability; it does not print the route.
+  - id: d
+    text: '`ipcalc 192.0.2.10`'
+    explanation: ipcalc knows nothing about the routing table.
+  correct_option: b
+  explanation: '`ip route get` asks the kernel for its choice.'
+- id: ats155-final-q18
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why a gateway fails.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-default-gateway.md
+  prompt: '`sudo ip route add default via 172.16.0.1` fails with `Error: Nexthop has invalid gateway.`. Why?'
+  options:
+  - id: a
+    text: '`172.16.0.1` is a private address.'
+    explanation: Gateways are often private addresses.
+  - id: b
+    text: A default route already exists.
+    explanation: A second default route would give a different error, or be added.
+  - id: c
+    text: The command needs `ping` first.
+    explanation: ping does not change routes.
+  - id: d
+    text: No local subnet contains `172.16.0.1`, so the host cannot reach the gateway directly.
+    explanation: Correct. A gateway must be on a local subnet.
+  correct_option: d
+  explanation: The gateway must be reachable without a route of its own.
+- id: ats155-final-q19
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise the IPv6 loopback address.
+  source_readings:
+  - sections/section-010/module-30/course-020-ipv6-addresses.md
+  prompt: Which address is the IPv6 loopback address?
+  options:
+  - id: a
+    text: '`::1`'
+    explanation: Correct. 127 zero bits and a single 1.
+  - id: b
+    text: '`fe80::1`'
+    explanation: That is a link-local address.
+  - id: c
+    text: '`2001:db8::1`'
+    explanation: That is a documentation address.
+  - id: d
+    text: '`127::1`'
+    explanation: IPv6 has no `127` range.
+  correct_option: a
+  explanation: 'IPv6 has one loopback address: `::1`.'
+- id: ats155-final-q20
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Classify IPv6 ranges.
+  source_readings:
+  - sections/section-010/module-30/course-020-ipv6-addresses.md
+  prompt: A team needs private IPv6 addresses for one site, like RFC 1918 in IPv4. Which range fits?
+  options:
+  - id: a
+    text: '`2001:db8::/32`'
+    explanation: That range is for documentation only.
+  - id: b
+    text: '`fe80::/10`'
+    explanation: Link-local addresses work only on one link.
+  - id: c
+    text: '`fd00::/8`'
+    explanation: Correct. It is the unique local range for private use.
+  - id: d
+    text: '`ff00::/8`'
+    explanation: That is multicast.
+  correct_option: c
+  explanation: Unique local addresses come from `fc00::/7`, used as `fd00::/8`.
