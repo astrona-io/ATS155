@@ -62,7 +62,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: ip-addressing
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Classify IPv4 addresses as private, loopback, link-local, documentation, shared or multicast
       by their range, with ipcalc as a helper.
@@ -162,7 +162,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: routing
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Repair a missing default route with ip route, bring back the IPv6 loopback address with
       sysctl, and report the link-local IPv6 address of an interface.
