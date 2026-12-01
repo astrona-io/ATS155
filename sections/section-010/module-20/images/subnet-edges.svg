@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 210" width="840" height="210" role="img" aria-labelledby="title desc">
+  <title id="title">The edges of a subnet</title>
+  <desc id="desc">The subnet 192.168.155.64/26 has 64 addresses. The first, .64, is the network address with all host bits 0. The last, .127, is the broadcast address with all host bits 1. The 62 addresses from .65 to .126 are usable by hosts.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .warn { fill: #fdf3e1; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <text class="code strong" x="420" y="34" text-anchor="middle" font-size="20">192.168.155.64/26</text>
+  <rect class="warn" x="40" y="60" width="150" height="70" rx="8"/>
+  <text class="code strong" x="115" y="90" text-anchor="middle">.64</text>
+  <text class="label" x="115" y="114" text-anchor="middle">network address</text>
+  <rect class="ok" x="210" y="60" width="420" height="70" rx="8"/>
+  <text class="code strong" x="420" y="90" text-anchor="middle">.65 … .126</text>
+  <text class="label" x="420" y="114" text-anchor="middle">62 usable host addresses</text>
+  <rect class="warn" x="650" y="60" width="150" height="70" rx="8"/>
+  <text class="code strong" x="725" y="90" text-anchor="middle">.127</text>
+  <text class="label" x="725" y="114" text-anchor="middle">broadcast address</text>
+  <text class="label" x="115" y="156" text-anchor="middle">host bits all 0</text>
+  <text class="label" x="420" y="156" text-anchor="middle">HostMin .65 · HostMax .126</text>
+  <text class="label" x="725" y="156" text-anchor="middle">host bits all 1</text>
+  <text class="label" x="420" y="190" text-anchor="middle">2⁶ = 64 addresses − 2 = 62 hosts</text>
+</svg>

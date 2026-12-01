@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats155-010-03
+course_id: ATS155
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Gateways And IPv6
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats155-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the default gateway.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-default-gateway.md
+  prompt: '`ip route` prints `default via 10.0.2.2 dev enp0s1 proto dhcp src 10.0.2.15 metric 100`. What is the default gateway?'
+  options:
+  - id: a
+    text: '`10.0.2.15`'
+    explanation: That is the sender address of the host itself, after `src`.
+  - id: b
+    text: '`enp0s1`'
+    explanation: That is the interface, after `dev`.
+  - id: c
+    text: '`10.0.2.2`'
+    explanation: Correct. The gateway follows `via`.
+  - id: d
+    text: '`100`'
+    explanation: That is the metric of the route.
+  correct_option: c
+  explanation: The gateway follows `via`; the interface follows `dev`.
+- id: ats155-010-03-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Apply the longest prefix match.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-default-gateway.md
+  prompt: A host has the routes `default via 10.0.2.2 dev enp0s1` and `192.168.155.0/24 dev lab0`. Where does a packet to `192.168.155.20` go?
+  options:
+  - id: a
+    text: Directly out of `lab0`, because the `/24` route is more specific than the default route.
+    explanation: Correct. The longest matching prefix wins.
+  - id: b
+    text: To the gateway `10.0.2.2`, because the default route comes first.
+    explanation: The order of the lines does not decide.
+  - id: c
+    text: Out of both interfaces.
+    explanation: The kernel picks one route.
+  - id: d
+    text: Nowhere; the host reports `Network is unreachable`.
+    explanation: A route matches, so the packet is sent.
+  correct_option: a
+  explanation: The most specific route, the one with the longest prefix, wins.
+- id: ats155-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Compare metrics.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-default-gateway.md
+  prompt: A host has two default routes, one with `metric 100` and one with `metric 500`. Which one does the kernel use?
+  options:
+  - id: a
+    text: The one with `metric 500`, because a higher metric is better.
+    explanation: A higher metric means a higher cost.
+  - id: b
+    text: Both in turn.
+    explanation: With different metrics, the kernel uses only the cheaper route.
+  - id: c
+    text: The one that was added last.
+    explanation: The order of adding does not decide.
+  - id: d
+    text: The one with `metric 100`.
+    explanation: Correct. Between routes with the same prefix, the lower metric wins.
+  correct_option: d
+  explanation: The lower metric wins when the prefixes are equal.
+- id: ats155-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Diagnose a missing default route.
+  source_readings:
+  - sections/section-010/module-30/course-010-the-default-gateway.md
+  prompt: '`ping -c 1 192.0.2.10` fails at once with `ping: connect: Network is unreachable`, and `ip route show default` prints nothing. What is the fix?'
+  options:
+  - id: a
+    text: Restart the remote host `192.0.2.10`.
+    explanation: The host gave up before it sent anything; the remote host is not the problem.
+  - id: b
+    text: Add a default route with `sudo ip route add default via <gateway> dev <interface>`.
+    explanation: Correct. Without a default route, no route matches remote addresses.
+  - id: c
+    text: Run `ping` with `sudo`.
+    explanation: '`sudo` does not add a route.'
+  - id: d
+    text: Add the address `192.0.2.10` to the host.
+    explanation: That would make the remote address local, not reachable.
+  correct_option: b
+  explanation: '`Network is unreachable` means no route matched.'
+- id: ats155-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Shorten an IPv6 address.
+  source_readings:
+  - sections/section-010/module-30/course-020-ipv6-addresses.md
+  prompt: Which is the short form of `2001:0db8:0000:0000:0000:0000:0000:0001`?
+  options:
+  - id: a
+    text: '`2001:db8::1`'
+    explanation: Correct. Leading zeros go, and the run of zero groups becomes `::`.
+  - id: b
+    text: '`2001:db8:1`'
+    explanation: Without `::`, the zero groups would be lost.
+  - id: c
+    text: '`2001::db8::1`'
+    explanation: '`::` may appear only once.'
+  - id: d
+    text: '`21:db8::1`'
+    explanation: Only leading zeros may be dropped, and `2001` has none.
+  correct_option: a
+  explanation: Drop leading zeros, then write one run of zero groups as `::`.
+- id: ats155-010-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise IPv6 ranges.
+  source_readings:
+  - sections/section-010/module-30/course-020-ipv6-addresses.md
+  prompt: Every interface of a Linux host shows an address that starts with `fe80::`. What kind of address is it?
+  options:
+  - id: a
+    text: A global address assigned by the internet provider.
+    explanation: Global addresses come from `2000::/3`.
+  - id: b
+    text: The loopback address.
+    explanation: The IPv6 loopback address is `::1`.
+  - id: c
+    text: A link-local address that works only on its own link.
+    explanation: Correct. `fe80::/10` addresses are never routed.
+  - id: d
+    text: A documentation address.
+    explanation: Documentation addresses are in `2001:db8::/32`.
+  correct_option: c
+  explanation: Every IPv6 interface gives itself a link-local `fe80::` address.
+- id: ats155-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Repair the IPv6 loopback.
+  source_readings:
+  - sections/section-010/module-30/course-020-ipv6-addresses.md
+  prompt: '`ping -c 1 ::1` fails with `ping: connect: Network is unreachable`, and `ip -br addr show lo` lists only `127.0.0.1/8`. What is the most likely cause?'
+  options:
+  - id: a
+    text: The default route is missing.
+    explanation: '`::1` never needs a gateway.'
+  - id: b
+    text: The host has no network card.
+    explanation: Loopback works without a network card.
+  - id: c
+    text: '`::1` is not a valid IPv6 address.'
+    explanation: '`::1` is the IPv6 loopback address.'
+  - id: d
+    text: 'IPv6 is switched off on `lo`: `net.ipv6.conf.lo.disable_ipv6` is `1`.'
+    explanation: Correct. Set it to `0` with `sudo sysctl -w` to bring `::1` back.
+  correct_option: d
+  explanation: The `disable_ipv6` setting switches IPv6 off for one interface.
+- id: ats155-010-03-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know the size of an IPv6 subnet.
+  source_readings:
+  - sections/section-010/module-30/course-020-ipv6-addresses.md
+  prompt: Which statement about IPv6 addresses is true?
+  options:
+  - id: a
+    text: They have 64 bits, written as four groups.
+    explanation: They have 128 bits in eight groups.
+  - id: b
+    text: They have 128 bits, and most subnets use the prefix length `/64`.
+    explanation: Correct. The first 64 bits name the network and the last 64 the host.
+  - id: c
+    text: They are written in dotted decimal like IPv4.
+    explanation: IPv6 uses hexadecimal groups separated by colons.
+  - id: d
+    text: A host has exactly one IPv6 address per interface.
+    explanation: An interface usually has several, such as a link-local and a global one.
+  correct_option: b
+  explanation: IPv6 addresses have 128 bits; most subnets are `/64`.

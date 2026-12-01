@@ -1,0 +1,62 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-155-lab-010-02-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM with ipcalc. The image reference below is the
+  # only place to change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: network-and-broadcast
+    description: "subnet.txt has the network address and the broadcast address of the office network"
+    type: file
+    source: vm/validate-network-and-broadcast.sh
+    points: 1
+  - name: host-range
+    description: "subnet.txt has the first and last host address and the number of usable hosts of the office network"
+    type: file
+    source: vm/validate-host-range.sh
+    points: 1
+  - name: interface-address
+    description: "office0 has the first host address of the office network with its prefix length"
+    type: file
+    source: vm/validate-interface-address.sh
+    points: 1
+  - name: split
+    description: "subnet.txt has the fourth subnet of the office network split into four equal subnets"
+    type: file
+    source: vm/validate-split.sh
+    points: 1

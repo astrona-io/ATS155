@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats155-010-01
+course_id: ATS155
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: IPv4 Addresses
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats155-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe the structure of an IPv4 address.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-parts-of-an-ipv4-address.md
+  prompt: How many bits does an IPv4 address have, and how are they written?
+  options:
+  - id: a
+    text: 48 bits, as six pairs of hexadecimal digits.
+    explanation: That describes a MAC address.
+  - id: b
+    text: 32 bits, as four octets in dotted decimal.
+    explanation: Correct. Each octet is 8 bits, written as a number from 0 to 255.
+  - id: c
+    text: 128 bits, as eight groups of hexadecimal digits.
+    explanation: That describes an IPv6 address.
+  - id: d
+    text: 16 bits, as two numbers from 0 to 65535.
+    explanation: A 16-bit number is the size of a port, not an address.
+  correct_option: b
+  explanation: 'An IPv4 address is 32 bits: four octets of 8 bits each.'
+- id: ats155-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Spot an invalid IPv4 address.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-parts-of-an-ipv4-address.md
+  prompt: Which of these is not a valid IPv4 address?
+  options:
+  - id: a
+    text: '`10.0.2.15`'
+    explanation: Every octet is between 0 and 255.
+  - id: b
+    text: '`192.168.155.10`'
+    explanation: Every octet is between 0 and 255.
+  - id: c
+    text: '`0.0.0.0`'
+    explanation: It is valid; 0 is an allowed octet.
+  - id: d
+    text: '`192.168.155.300`'
+    explanation: Correct. 300 is larger than 255, the largest value of 8 bits.
+  correct_option: d
+  explanation: An octet holds 8 bits, so its value is 0 to 255.
+- id: ats155-010-01-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Convert an octet to binary.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-parts-of-an-ipv4-address.md
+  prompt: What is the octet `155` in binary?
+  options:
+  - id: a
+    text: '`10011011`'
+    explanation: Correct. 128 + 16 + 8 + 2 + 1 = 155.
+  - id: b
+    text: '`10101000`'
+    explanation: That is 168.
+  - id: c
+    text: '`11000000`'
+    explanation: That is 192.
+  - id: d
+    text: '`00001010`'
+    explanation: That is 10.
+  correct_option: a
+  explanation: Add the bit values 128, 64, 32, 16, 8, 4, 2 and 1 for each bit that is 1.
+- id: ats155-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the prefix length.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-parts-of-an-ipv4-address.md
+  prompt: '`ip -4 -br addr` prints `lab0  UNKNOWN  192.168.155.10/24`. What is `/24`?'
+  options:
+  - id: a
+    text: The fourth octet of the address.
+    explanation: The address has four octets before the slash.
+  - id: b
+    text: The number of hosts on the network.
+    explanation: A /24 network has 254 host addresses, not 24.
+  - id: c
+    text: 'The prefix length: the first 24 bits name the network.'
+    explanation: Correct. The prefix length is not part of the address itself.
+  - id: d
+    text: The interface number.
+    explanation: '`ip` prints the interface number in other forms; it is not after the slash.'
+  correct_option: c
+  explanation: The number after the slash is the prefix length.
+- id: ats155-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise a private address.
+  source_readings:
+  - sections/section-010/module-10/course-020-address-ranges.md
+  prompt: Which address is in a private range of RFC 1918?
+  options:
+  - id: a
+    text: '`172.32.10.5`'
+    explanation: The private range `172.16.0.0/12` ends at `172.31.255.255`.
+  - id: b
+    text: '`172.20.10.5`'
+    explanation: Correct. `172.20` is inside `172.16` to `172.31`.
+  - id: c
+    text: '`192.0.2.5`'
+    explanation: That is a documentation address from RFC 5737.
+  - id: d
+    text: '`100.64.10.5`'
+    explanation: That is a shared address from RFC 6598.
+  correct_option: b
+  explanation: 'Private ranges: `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`.'
+- id: ats155-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Diagnose a link-local address.
+  source_readings:
+  - sections/section-010/module-10/course-020-address-ranges.md
+  prompt: A laptop shows the address `169.254.31.7` on its wired interface. What does this most likely mean?
+  options:
+  - id: a
+    text: The laptop has a public address.
+    explanation: '`169.254.0.0/16` is the link-local range, never public.'
+  - id: b
+    text: The laptop is a router.
+    explanation: The address says nothing about routing.
+  - id: c
+    text: The interface is the loopback interface.
+    explanation: Loopback addresses start with `127`.
+  - id: d
+    text: The laptop asked a DHCP server for an address and got no answer.
+    explanation: Correct. A host gives itself a link-local address when DHCP fails.
+  correct_option: d
+  explanation: Link-local addresses appear when no DHCP server answers.
+- id: ats155-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know which ranges ipcalc marks.
+  source_readings:
+  - sections/section-010/module-10/course-020-address-ranges.md
+  prompt: '`ipcalc -b 203.0.113.9/24` ends with `Class C` and no other mark. What kind of address is `203.0.113.9`?'
+  options:
+  - id: a
+    text: A documentation address; ipcalc 0.51 does not mark that range.
+    explanation: Correct. RFC 5737 keeps `203.0.113.0/24` for examples.
+  - id: b
+    text: A public address, because ipcalc prints no mark.
+    explanation: ipcalc 0.51 marks only private, loopback, link-local and multicast addresses.
+  - id: c
+    text: A private address.
+    explanation: It is not in an RFC 1918 range.
+  - id: d
+    text: A multicast address.
+    explanation: Multicast starts with 224 to 239.
+  correct_option: a
+  explanation: No mark from ipcalc does not always mean public; check the documentation and shared ranges too.
+- id: ats155-010-01-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the loopback range.
+  source_readings:
+  - sections/section-010/module-10/course-020-address-ranges.md
+  prompt: Which statement about `127.20.5.1` is true?
+  options:
+  - id: a
+    text: It is a private address that routers forward inside a company.
+    explanation: It is in `127.0.0.0/8`, the loopback range.
+  - id: b
+    text: It is the default gateway of most hosts.
+    explanation: A gateway is a router on the local network.
+  - id: c
+    text: 'It is a loopback address: the packet stays inside the host.'
+    explanation: Correct. Every address in `127.0.0.0/8` is loopback.
+  - id: d
+    text: It is invalid, because only `127.0.0.1` is loopback.
+    explanation: The whole `127.0.0.0/8` range is loopback.
+  correct_option: c
+  explanation: Every `127` address is loopback and never leaves the host.

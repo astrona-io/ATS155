@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 205" width="840" height="205" role="img" aria-labelledby="title desc">
+  <title id="title">The parts of an IPv6 address</title>
+  <desc id="desc">The address 2001:db8:155::10 written in full: 2001, 0db8, 0155, 0000, 0000, 0000, 0000 and 0010. Each group holds 16 bits. The first four groups are the /64 network part and the last four are the host part. Leading zeros are dropped and one run of zero groups is written as two colons.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .warn { fill: #fdf3e1; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <text class="code strong" x="420" y="36" text-anchor="middle" font-size="20">2001:db8:155::10/64</text>
+  <rect class="link" x="30" y="60" width="88" height="44" rx="6"/>
+  <text class="code" x="74" y="88" text-anchor="middle">2001</text>
+  <rect class="link" x="128" y="60" width="88" height="44" rx="6"/>
+  <text class="code" x="172" y="88" text-anchor="middle">0db8</text>
+  <rect class="link" x="226" y="60" width="88" height="44" rx="6"/>
+  <text class="code" x="270" y="88" text-anchor="middle">0155</text>
+  <rect class="link" x="324" y="60" width="88" height="44" rx="6"/>
+  <text class="code" x="368" y="88" text-anchor="middle">0000</text>
+  <rect class="warn" x="430" y="60" width="88" height="44" rx="6"/>
+  <text class="code" x="474" y="88" text-anchor="middle">0000</text>
+  <rect class="warn" x="528" y="60" width="88" height="44" rx="6"/>
+  <text class="code" x="572" y="88" text-anchor="middle">0000</text>
+  <rect class="warn" x="626" y="60" width="88" height="44" rx="6"/>
+  <text class="code" x="670" y="88" text-anchor="middle">0000</text>
+  <rect class="warn" x="724" y="60" width="88" height="44" rx="6"/>
+  <text class="code" x="768" y="88" text-anchor="middle">0010</text>
+  <text class="label" x="222" y="128" text-anchor="middle">network part · 64 bits</text>
+  <text class="label" x="622" y="128" text-anchor="middle">host part · 64 bits</text>
+  <text class="label" x="420" y="160" text-anchor="middle">8 groups × 16 bits = 128 bits · each group is 4 hexadecimal digits</text>
+  <text class="label" x="420" y="186" text-anchor="middle">drop leading zeros, then write one run of zero groups as ::</text>
+</svg>

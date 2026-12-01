@@ -1,0 +1,57 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-155-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM. The image reference below is the only place to
+  # change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: default-route
+    description: "The host has a default route through the gateway in network.txt, on the interface that reaches it"
+    type: file
+    source: vm/validate-default-route.sh
+    points: 1
+  - name: ipv6-loopback
+    description: "lo has the address ::1 again and ping ::1 gets an answer"
+    type: file
+    source: vm/validate-ipv6-loopback.sh
+    points: 1
+  - name: link-local-report
+    description: "report.txt has the link-local IPv6 address of the interface that reaches the gateway"
+    type: file
+    source: vm/validate-link-local-report.sh
+    points: 1
