@@ -284,7 +284,7 @@ classify() {
 }
 while read -r address; do
   echo "$address=$(classify "$address")"
-done < "$workspace/addresses.txt" | student_file "$workspace/classes.txt"
+done < <(sudo cat "$workspace/addresses.txt") | student_file "$workspace/classes.txt"
 ASTRONA_LAB_FILE
 write_file 0755 testing/check.py <<'ASTRONA_LAB_FILE'
 #!/usr/bin/env python3
