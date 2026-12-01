@@ -117,7 +117,7 @@ To classify an address, look at its first octets and check the ranges in this or
 | anything else | public |
 
 > [!TIP]
-> **Why this matters for cloud native:** Kubernetes gives pods and Services addresses from private ranges, such as `10.244.0.0/16` for pods. Cloud servers also read their settings from the link-local address `169.254.169.254`. When you know the ranges, you can tell a pod address, a node address and a cloud service address apart in a log.
+> **Why this matters for Cloud Native:** Kubernetes gives pods and Services addresses from private ranges, such as `10.244.0.0/16` for pods. Cloud servers also read their settings from the link-local address `169.254.169.254`. When you know the ranges, you can tell a pod address, a node address and a cloud service address apart in a log.
 
 You can now recognise the private, loopback, link-local, documentation, shared and multicast ranges, and use `ipcalc` to check an address. The lab that follows asks you to classify a list of addresses.
 

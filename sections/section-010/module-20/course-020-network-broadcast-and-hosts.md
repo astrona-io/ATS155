@@ -82,7 +82,7 @@ Hosts/Net: 1                     Class A, Private Internet
 ```
 
 > [!TIP]
-> **Why this matters for cloud native:** cloud networks and Kubernetes clusters are planned in subnets. A node that gets a `/24` pod range can run at most 254 pod addresses, and a cloud subnet that is too small stops new servers from starting. Counting hosts before you create a subnet avoids both.
+> **Why this matters for Cloud Native:** cloud networks and Kubernetes clusters are planned in subnets. A node that gets a `/24` pod range can run at most 254 pod addresses, and a cloud subnet that is too small stops new servers from starting. Counting hosts before you create a subnet avoids both.
 
 You can now find the network address, the broadcast address and the host range of any subnet, and count its hosts with the formula or with `ipcalc`. The next step is to cut a network into smaller subnets.
 

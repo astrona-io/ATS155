@@ -119,7 +119,7 @@ sudo ip -6 addr del 2001:db8:155::10/64 dev lab0
 > On Fedora and RHEL, IPv6 is switched on by default as on Ubuntu, and `ip -6` and `ping` work the same. NetworkManager stores lasting IPv6 addresses with `nmcli connection modify <name> ipv6.addresses <address>/<prefix>`.
 
 > [!TIP]
-> **Why this matters for cloud native:** Kubernetes clusters can run IPv4 and IPv6 side by side, called dual-stack, and give every pod an address of each kind. Many programs also try `::1` before `127.0.0.1` when they connect to `localhost`, so a host with IPv6 switched off on loopback can break local health checks.
+> **Why this matters for Cloud Native:** Kubernetes clusters can run IPv4 and IPv6 side by side, called dual-stack, and give every pod an address of each kind. Many programs also try `::1` before `127.0.0.1` when they connect to `localhost`, so a host with IPv6 switched off on loopback can break local health checks.
 
 You can now read and shorten an IPv6 address, name its range, test the loopback address, and add and remove an IPv6 address.
 

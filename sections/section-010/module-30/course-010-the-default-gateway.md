@@ -122,7 +122,7 @@ The route works as before. It has no `proto dhcp` and no metric, because you add
 > On Fedora and RHEL, NetworkManager stores the gateway in the connection profile: `nmcli connection modify <name> ipv4.gateway 10.0.2.2` makes it last after a reboot. `ip route` works the same on both systems.
 
 > [!TIP]
-> **Why this matters for cloud native:** every container and every Kubernetes pod has its own routing table, and most of them hold just a default route to one gateway. When a pod can reach its neighbours but nothing else, `ip route` inside the pod is the first thing to check.
+> **Why this matters for Cloud Native:** every container and every Kubernetes pod has its own routing table, and most of them hold just a default route to one gateway. When a pod can reach its neighbours but nothing else, `ip route` inside the pod is the first thing to check.
 
 You can now read a routing table, find the route the kernel picks for an address, and repair a missing default route.
 
